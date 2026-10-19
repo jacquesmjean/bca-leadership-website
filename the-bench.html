@@ -270,15 +270,15 @@ footer a{color:rgba(250,246,238,.7);text-decoration:none}footer a:hover{color:va
   <div class="m-body">
     <div id="b-flow">
       <h3 data-t="bench.book.h3">Book your consultation</h3>
-      <p class="m-sub" data-t="bench.book.sub">We confirm by email and schedule 2–5 business days out so we can match you to the right person.</p>
+      <p class="m-sub" data-t="bench.book.sub">Tell us who you are, then pick a time on the CEO's calendar. We match you to the right person before the call.</p>
       <div class="field"><label data-t="form.name">Full name</label><input type="text"></div>
       <div class="field"><label data-t="form.email">Work email</label><input type="email" placeholder="you@company.com"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="field"><label data-t="form.company">Company</label><input type="text"></div><div class="field"><label data-t="form.role">Role</label><input type="text"></div></div>
       <div class="field"><label data-t="form.country">Country</label><select data-countries></select></div>
-      <div class="field"><label data-t="bench.book.time">Choose a time (GMT)</label><div class="slots" id="b-slots"></div></div>
-      <button class="btn gold" style="width:100%;justify-content:center;margin-top:6px" onclick="finishBooking()" data-t="bench.book.confirm">Confirm Booking</button>
+      <p style="font-size:14px;line-height:1.55;margin:4px 0 14px" data-t="bench.book.cal">Next: thirty minutes with Dr. Modupe Taylor-Pearce, in your time zone. Your details travel with you.</p>
+      <button class="btn gold" style="width:100%;justify-content:center;margin-top:6px" onclick="finishBooking()" data-t="bench.book.confirm">Choose a time on the calendar →</button>
     </div>
-    <div class="m-done" id="b-done" style="display:none"><div class="ok">✓</div><h3 data-t="bench.book.doneh">You’re booked.</h3><p class="m-sub" style="margin-top:10px" data-t="bench.book.donep">We will confirm by email within one business day and match you to the right member of the bench.</p></div>
+    <div class="m-done" id="b-done" style="display:none"><div class="ok">✓</div><h3 data-t="bench.book.doneh">Your calendar is open.</h3><p class="m-sub" style="margin-top:10px" data-t="bench.book.donep">Pick the time that suits you in the window that just opened. The invitation comes straight from the calendar, and our team already has your details.</p><p style="margin-top:12px"><a id="b-callink" href="https://calendly.com/bcaceo/30min" target="_blank" rel="noopener" class="btn gold" style="display:inline-flex" data-t="bench.book.link">Open the calendar →</a></p></div>
   </div>
 </div></div>
 
@@ -306,7 +306,7 @@ footer a{color:rgba(250,246,238,.7);text-decoration:none}footer a:hover{color:va
 const COUNTRIES=["Afghanistan","Albania","Algeria","Andorra","Angola","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belgium","Belize","Benin","Bhutan","Bolivia","Botswana","Brazil","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon","Canada","Chad","Chile","China","Colombia","Comoros","Congo (Brazzaville)","Congo (DRC)","Costa Rica","Côte d’Ivoire","Croatia","Cuba","Cyprus","Czechia","Denmark","Djibouti","Dominican Republic","Ecuador","Egypt","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kuwait","Latvia","Lebanon","Lesotho","Liberia","Libya","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Mali","Malta","Mauritania","Mauritius","Mexico","Moldova","Mongolia","Montenegro","Morocco","Mozambique","Namibia","Nepal","Netherlands","New Zealand","Niger","Nigeria","North Macedonia","Norway","Oman","Pakistan","Panama","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Rwanda","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Sweden","Switzerland","Syria","Taiwan","Tanzania","Thailand","Togo","Trinidad and Tobago","Tunisia","Turkey","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"];
 document.querySelectorAll("select[data-countries]").forEach(function(sel){sel.innerHTML='<option value="" disabled selected>'+(window.t?window.t("rt.selectcountry","Select country"):"Select country")+'</option>'+COUNTRIES.map(function(c){return "<option>"+c+"</option>";}).join("");});
 function bizSlots(){var out=[],cur=new Date(),biz=0,t=["09:00","11:30","14:00","16:00"];while(out.length<4){cur.setDate(cur.getDate()+1);var d=cur.getDay();if(d!==0&&d!==6){biz++;if(biz>=2)out.push(new Date(cur));}}return out.map(function(dt,i){return dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" · "+t[i];});}
-(function(){var g=document.getElementById("b-slots");g.innerHTML=bizSlots().map(function(s){return '<div class="slot" onclick="pickSlot(this)">'+s+'</div>';}).join("");})();
+(function(){var g=document.getElementById("b-slots");if(!g)return;g.innerHTML=bizSlots().map(function(s){return '<div class="slot" onclick="pickSlot(this)">'+s+'</div>';}).join("");})();
 function pickSlot(el){document.querySelectorAll(".slot").forEach(function(s){s.classList.remove("on")});el.classList.add("on");}
 const bv=document.getElementById("booking");
 
@@ -364,18 +364,20 @@ async function finishBooking(){
   var email=f.querySelector('input[type=email]');
   var texts=f.querySelectorAll('input[type=text]'); var company=texts[1], role=texts[2];
   var country=f.querySelector('select[data-countries]');
-  var slot=document.querySelector('#b-slots .slot.on');
   function bad(el){if(el&&el.focus)el.focus();if(el&&el.style)el.style.borderColor='var(--bca-clay)';}
   if(!name.value.trim()){bad(name);return;}
   if(!email.value.trim()||email.value.indexOf('@')<1){bad(email);return;}
-  if(!slot){var g=document.getElementById('b-slots');g.style.outline='2px solid var(--bca-clay)';g.style.outlineOffset='4px';return;}
-  var msg="Consultation booking. Role: "+(role?role.value.trim():'-')+". Country: "+(country?country.value:'-')+". Preferred time: "+slot.textContent+".";
-  var btn=f.querySelector('button.btn.gold'); if(btn){btn.disabled=true;btn.style.opacity=.6;}
-  var ok=false;
-  try{var r=await fetch("https://uojsxmdnpwskxeueftgp.supabase.co/functions/v1/bca-intake",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({full_name:name.value.trim(),email:email.value.trim(),company:company?company.value.trim():"",topic:"Consultation booking",message:msg,page:location.href})});ok=r.ok;}catch(e){ok=false;}
-  if(btn){btn.disabled=false;btn.style.opacity=1;}
-  if(!ok){var e2=document.getElementById('b-err');if(!e2){e2=document.createElement('p');e2.id='b-err';e2.style.cssText='color:var(--bca-clay);font-size:13.5px;margin-top:10px';e2.innerHTML=window.t("rt.senderr",'We could not send that just now. Please try again or email <a href="mailto:info@bcaleadership.com">info@bcaleadership.com</a>.');btn.insertAdjacentElement('afterend',e2);}e2.style.display='block';return;}
+  /* Every meeting request goes to the CEO's calendar: open it first (inside the click), then record the request
+     in the Coaching Engine so the team is alerted and the lead is routed by country. */
+  var u=new URL("https://calendly.com/bcaceo/30min");
+  u.searchParams.set("name",name.value.trim()); u.searchParams.set("email",email.value.trim());
+  var note=[company&&company.value.trim(),role&&role.value.trim(),country&&country.value].filter(Boolean).join(" · "); if(note)u.searchParams.set("a1",note.slice(0,500));
+  u.searchParams.set("utm_source","bcaleadership.com");u.searchParams.set("utm_medium","website");u.searchParams.set("utm_campaign","the-bench");
+  var win=window.open(u.toString(),"_blank","noopener");
+  var link=document.getElementById("b-callink"); if(link)link.href=u.toString();
   f.style.display="none";document.getElementById("b-done").style.display="block";
+  var msg="Consultation request from The Bench, booking on the CEO's Calendly. Role: "+(role?role.value.trim():'-')+". Country: "+(country?country.value:'-')+"."+(win?"":" (calendar window was blocked; visitor given the link)");
+  try{await fetch("https://uojsxmdnpwskxeueftgp.supabase.co/functions/v1/bca-intake",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({full_name:name.value.trim(),email:email.value.trim(),company:company?company.value.trim():"",role:role?role.value.trim():"",country:country?country.value:"",topic:"Consultation (Calendly)",message:msg,lang:(document.documentElement.lang||"en").slice(0,2),page:location.href})});}catch(e){}
 }
 var chips=document.querySelectorAll("#filters .chip"),cards=document.querySelectorAll("#grid .coach");
 chips.forEach(function(c){c.onclick=function(){chips.forEach(function(x){x.classList.remove("on")});c.classList.add("on");var f=c.dataset.f,shown=0;cards.forEach(function(card){var hit=(f==="all"||card.dataset.tags.split(" ").indexOf(f)>-1);card.style.display=hit?"":"none";if(hit)shown++;});document.getElementById("grid-empty").style.display=shown?"none":"block";};});
