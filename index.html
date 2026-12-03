@@ -644,7 +644,6 @@ footer a:hover{color:var(--bca-gold)}
     <div class="foot-bottom">
       <span data-t="foot.copy">© 2026 BCA Leadership. All rights reserved.</span>
       <span data-t="foot.legal"><a href="terms.html" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(250,246,238,.25)" data-t="foot.terms">Terms of Use</a> · <a href="privacy.html" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(250,246,238,.25)" data-t="foot.privacy">Privacy Policy</a></span>
-      <span><a href="https://www.techfides.com" target="_blank" rel="noopener" style="color:#0EA5E9;text-decoration:none;font-weight:500" data-t="foot.powered">Powered by TechFides</a></span>
     </div>
   </div>
 </footer>
@@ -1034,8 +1033,6 @@ async function finishBooking(){
   try{ await fetch(BCA_REQ_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({full_name:bcaVal("b-name"),email:bcaVal("b-email"),company:bcaVal("b-company"),role:bcaVal("b-role"),country:bcaVal("b-country"),topic:"Consultation (Calendly)",message:msg,lang:(document.documentElement.lang||"en").slice(0,2),page:location.href})}); }catch(e){}
 }
 </script>
-<script src="assets/concierge.js" defer></script>
-<script src="assets/engage.js" defer></script>
 <script src="assets/search.js" defer></script>
 <script src="assets/lux.js" defer></script>
 <script src="assets/i18n.js"></script>
