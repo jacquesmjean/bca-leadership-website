@@ -3,7 +3,7 @@
 
    LEGAL NOTE: the English version is the binding one (see "legal.binding").
    The FR / ES / PT versions are provided for convenience only.
-   Do not translate: "BCA Leadership", "TechFides", "BCAOnline", e-mail
+   Do not translate: "BCA Leadership", "BCAOnline", e-mail
    addresses, URLs and the registered address lines (only the country name
    changes). Statute and regulation names ("Mauritius Data Protection Act
    2017", "GDPR") are kept in English as the instruments' legal names, with a
@@ -69,7 +69,7 @@ window.BCA_PAGE_I18N = {
     "priv.s5.li2": "<strong>Supabase</strong> hosts the secure database where your details and agreement record are stored.",
     "priv.s5.li3": "<strong>Google Fonts</strong> serves the site's typography, which may involve your browser requesting font files from Google.",
     "priv.s5.li4": "<strong>YouTube (Google)</strong> serves the testimonial videos embedded on the site. When you play a video, YouTube may set its own cookies.",
-    "priv.s5.li5": "<strong>TechFides</strong> builds and maintains the site on our behalf, under confidentiality.",
+    "priv.s5.li5": "<strong>Our website provider</strong> builds and maintains the site on our behalf, under confidentiality.",
     "priv.s5.p2": "We may also disclose data if the law requires it, or to protect our rights and the safety of our members.",
 
     "priv.s6.h": "6. Cookies and tracking",
@@ -167,7 +167,7 @@ window.BCA_PAGE_I18N = {
     "priv.s5.li2": "<strong>Supabase</strong> héberge la base de données sécurisée dans laquelle sont conservés vos informations et votre dossier contractuel.",
     "priv.s5.li3": "<strong>Google Fonts</strong> fournit la typographie du site, ce qui peut conduire votre navigateur à solliciter des fichiers de police auprès de Google.",
     "priv.s5.li4": "<strong>YouTube (Google)</strong> diffuse les vidéos de témoignages intégrées au site. Lorsque vous lancez une vidéo, YouTube est susceptible de déposer ses propres cookies.",
-    "priv.s5.li5": "<strong>TechFides</strong> conçoit et maintient le site pour notre compte, dans le cadre d'un engagement de confidentialité.",
+    "priv.s5.li5": "<strong>Notre prestataire web</strong> conçoit et maintient le site pour notre compte, dans le cadre d'un engagement de confidentialité.",
     "priv.s5.p2": "Nous pouvons également communiquer des données lorsque la loi l'exige, ou pour préserver nos droits et la sécurité de nos membres.",
 
     "priv.s6.h": "6. Cookies et traceurs",
@@ -265,7 +265,7 @@ window.BCA_PAGE_I18N = {
     "priv.s5.li2": "<strong>Supabase</strong> aloja la base de datos segura en la que se conservan sus datos y su expediente contractual.",
     "priv.s5.li3": "<strong>Google Fonts</strong> suministra la tipografía del sitio, lo que puede implicar que su navegador solicite archivos de fuentes a Google.",
     "priv.s5.li4": "<strong>YouTube (Google)</strong> difunde los vídeos de testimonios integrados en el sitio. Cuando reproduce un vídeo, YouTube puede instalar sus propias cookies.",
-    "priv.s5.li5": "<strong>TechFides</strong> desarrolla y mantiene el sitio por nuestra cuenta, sujeto a deber de confidencialidad.",
+    "priv.s5.li5": "<strong>Nuestro proveedor web</strong> desarrolla y mantiene el sitio por nuestra cuenta, sujeto a deber de confidencialidad.",
     "priv.s5.p2": "También podremos comunicar datos cuando la ley lo exija, o para proteger nuestros derechos y la seguridad de nuestros miembros.",
 
     "priv.s6.h": "6. Cookies y seguimiento",
@@ -363,7 +363,7 @@ window.BCA_PAGE_I18N = {
     "priv.s5.li2": "A <strong>Supabase</strong> aloja a base de dados segura onde são conservados os seus dados e o seu processo contratual.",
     "priv.s5.li3": "O <strong>Google Fonts</strong> disponibiliza a tipografia do sítio, o que pode implicar que o seu navegador solicite ficheiros de tipos de letra à Google.",
     "priv.s5.li4": "O <strong>YouTube (Google)</strong> difunde os vídeos de testemunhos incorporados no sítio. Quando reproduz um vídeo, o YouTube pode instalar os seus próprios cookies.",
-    "priv.s5.li5": "A <strong>TechFides</strong> desenvolve e mantém o sítio por nossa conta, ao abrigo de um dever de confidencialidade.",
+    "priv.s5.li5": "<strong>O nosso fornecedor do sítio web</strong> desenvolve e mantém o sítio por nossa conta, ao abrigo de um dever de confidencialidade.",
     "priv.s5.p2": "Podemos ainda divulgar dados quando a lei o exija, ou para defesa dos nossos direitos e da segurança dos nossos membros.",
 
     "priv.s6.h": "6. Cookies e rastreio",

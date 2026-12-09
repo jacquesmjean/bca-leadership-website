@@ -1,4 +1,4 @@
-/* BCA Leadership — contract signing endpoint (TechFides).
+/* BCA Leadership — contract signing endpoint.
    Membership agreements signed on the website are recorded here.
    Invoice alerts: received at admin@bcaleadership.com, authorized by Nii Lokko.
    Email alert activates once a RESEND_API_KEY secret is set on the backend. */

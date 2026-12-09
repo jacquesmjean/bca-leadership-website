@@ -3,7 +3,7 @@
 
    LEGAL NOTE: the English version is the binding one (see "legal.binding").
    The FR / ES / PT versions are provided for convenience only.
-   Do not translate: "BCA Leadership", "TechFides", "BCAOnline", e-mail
+   Do not translate: "BCA Leadership", "BCAOnline", e-mail
    addresses, URLs and the registered address lines (only the country name
    changes). Statute and regulation names stay in English. */
 window.BCA_PAGE_I18N = {

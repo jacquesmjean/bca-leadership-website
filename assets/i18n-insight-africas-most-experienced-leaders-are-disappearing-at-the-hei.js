@@ -1,7 +1,7 @@
 /* BCA Leadership — insight-africas-most-experienced-leaders-are-disappearing-at-the-hei.html
    page dictionary (EN / FR / ES / PT).
    Loaded BEFORE assets/i18n.js, which merges these keys on top of SHARED.
-   Nav, footer legal links and "Powered by TechFides" use SHARED keys and are not repeated here.
+   Nav and footer legal links use SHARED keys and are not repeated here.
    The Article JSON-LD block stays in English on purpose (canonical indexing). */
 window.BCA_PAGE_I18N = {
   en: {
