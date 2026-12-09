@@ -1,4 +1,4 @@
-/* BCA Leadership — sitewide i18n engine (TechFides)
+/* BCA Leadership — sitewide i18n engine
    EN / FR / ES / PT.
 
    How it works
@@ -57,7 +57,6 @@
       "foot.terms": "Terms of Use",
       "foot.privacy": "Privacy Policy",
       "foot.address": "BCA Leadership · Suite 113, First Floor, Grand Baie Business Park Phase 1, Grand Baie, Mauritius",
-      "foot.powered": "Powered by TechFides",
       "foot.soon": "Coming soon",
 
       "cta.book": "Book a Consultation",
@@ -117,7 +116,6 @@
       "foot.terms": "Conditions d'utilisation",
       "foot.privacy": "Politique de confidentialité",
       "foot.address": "BCA Leadership · Suite 113, First Floor, Grand Baie Business Park Phase 1, Grand Baie, Maurice",
-      "foot.powered": "Propulsé par TechFides",
       "foot.soon": "Bientôt disponible",
 
       "cta.book": "Réserver une consultation",
@@ -177,7 +175,6 @@
       "foot.terms": "Condiciones de uso",
       "foot.privacy": "Política de privacidad",
       "foot.address": "BCA Leadership · Suite 113, First Floor, Grand Baie Business Park Phase 1, Grand Baie, Mauricio",
-      "foot.powered": "Desarrollado por TechFides",
       "foot.soon": "Próximamente",
 
       "cta.book": "Reservar una consulta",
@@ -237,7 +234,6 @@
       "foot.terms": "Termos de utilização",
       "foot.privacy": "Política de privacidade",
       "foot.address": "BCA Leadership · Suite 113, First Floor, Grand Baie Business Park Phase 1, Grand Baie, Maurícia",
-      "foot.powered": "Desenvolvido pela TechFides",
       "foot.soon": "Em breve",
 
       "cta.book": "Agendar uma consulta",

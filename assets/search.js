@@ -1,4 +1,4 @@
-/* BCA site search (TechFides) — instant client-side search over pages + the 45 coaches.
+/* BCA site search — instant client-side search over pages + the 45 coaches.
    Injects a search icon into the nav; no backend. */
 (function(){
   var PAGES=[

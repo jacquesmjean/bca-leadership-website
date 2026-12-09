@@ -1,6 +1,6 @@
 /* BCA Leadership — insight-selfless-ruthless-a-word-for-future-african-heads-of-state.html page dictionary (EN / FR / ES / PT).
    Loaded BEFORE assets/i18n.js, which merges these keys on top of SHARED.
-   Author names, BCA Leadership, TechFides, URLs and e-mail addresses are never translated.
+   Author names, BCA Leadership, URLs and e-mail addresses are never translated.
    Titles of related articles that exist only in English are kept in English in all four. */
 window.BCA_PAGE_I18N = {
   en: {
